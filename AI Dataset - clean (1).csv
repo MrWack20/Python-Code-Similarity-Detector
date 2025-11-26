@@ -1,0 +1,2552 @@
+code1,code2,similarity
+"name = ""Rizelle""
+age = 21
+print(f""Hello, my name is {name} and I am {age} years old"")","name = ""Caloy""
+age = 20
+print(f""Hello, my name is {name}, and I am {age} years old"")",1
+"def user_age():
+    name = input(""Enter your name: "")
+    year = int(input(""Enter your birth year: ""))
+
+    current_year = 2025
+    age = current_year - year
+
+    print(f""\nHello, {name}, you are {age} years old"")
+
+
+user_age()","name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello {name}, you are {age} years old."")",0
+"def even_odd():
+    no = int(input(""Enter a number: ""))
+
+    if no % 2 ==0:
+        print(f""{no} is an even number"")
+    else:
+        print(f""{no} is an odd number"")
+
+
+even_odd()","num = int(input(""Enter a number: ""))
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",0
+"def loop_10():
+    count = 1
+    while count <= 10:
+        print(count, end="" "")
+        count +=1
+    print()
+
+loop_10()","number = 1
+
+while number <= 10:
+    print(number)
+    number += 1",0
+"def prime_checker():
+    no = int(input(""Enter a number: ""))
+
+    if no < 2:
+        return False
+    
+    for i in range(2, int(no ** 0.5) + 1):
+        if no % i == 0:
+            return False
+    
+    return True
+
+
+prime_checker()","num = int(input(""Enter a number: ""))
+is_prime = True
+
+if num < 2:
+    is_prime = False
+else:
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+
+if is_prime:
+    print(""Prime"")
+else:
+    print(""Not Prime"")",0
+"def count_vowels():
+    text = input(""Enter a text: "")
+    vowels = ""aeiouAEIOU""
+    count = 0
+    
+    for char in text:
+        if char in vowels:
+            count += 1
+    
+    return count
+
+print(""Number of vowels:"", count_vowels())","def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+
+    for char in text:
+        if char in vowels:
+            count += 1
+
+    return count
+
+
+sentence = input(""Enter a sentence: "")
+print(f""Input: {sentence}"")
+print(""Number of vowels:"", count_vowels(sentence))",1
+"def longest_word(sentence):
+    import string
+
+    for punct in string.punctuation:
+        sentence = sentence.replace(punct, """")
+    words = sentence.split()
+    if not words:
+        return """"
+
+    longest = words [0]
+    for word in words:
+        if len(word) > len(longest):
+            longest=word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""\nLongest word:"", longest_word(sentence))","def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))",0
+"def reverse_string(text):
+    reversed_text = """"
+
+    for i in range(len(text) - 1, -1, -1):
+        reversed_text += text[i]
+
+    return reversed_text
+
+
+text_input = input(""Enter a text: "")
+reversed_output = reverse_string(text_input)
+print(f""the reversed text is {reversed_output}"")","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter a string: "")
+print(""Reversed:"", reverse_string(text))",1
+"def is_palindrome(word):
+    word = word.lower()
+    reversed_word = """"
+
+    for i in range(len(word) - 1, -1, -1):
+        reversed_word += word[i]
+
+    return word == reversed_word
+
+user_input = input(""Enter a word: "")
+if is_palindrome(user_input):
+    print(""It's a palindrome!"")
+
+else:
+    print(""It's not a palindrome."")","def is_palindrome(word):
+    word = word.lower()
+    return word == reverse_string(word)  # Using previous function
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""Palindrome"")
+else:
+    print(""Not a palindrome"")",0
+"def find_duplicates(lst):
+    seen = []
+    duplicates = []
+    
+    for item in lst:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        elif item not in seen:
+            seen.append(item)
+    
+    return duplicates
+
+
+user_input = input(""Enter a list of values separated by commas: "")
+
+input_list = user_input.split("","")
+
+input_list = [item.strip() for item in input_list]
+
+print(""Duplicates:"", find_duplicates(input_list))","def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+
+sample_list = [1, 2, 3, 2, 4, 5, 1, 6]
+print(""Duplicates:"", find_duplicates(sample_list))",0
+"price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter discount percentage: ""))
+
+
+def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+
+final_price = apply_discount(price, discount)
+print(f""\nThe final price after {discount}% discount is: {final_price:.2f}"")","original_price = float(input(""Enter the original price of the product: ""))
+discount = float(input(""Enter the discount percentage: ""))
+
+final = apply_discount(original_price, discount)
+print(f""The final price after a {discount}% discount is: ₱{final:.2f}"")",0
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    """"""Calculate employee's salary including optional bonuses""""""
+    if hours_worked < 0 or hourly_rate < 0 or bonus < 0:
+        return ""Invalid input: values cannot be negative""
+
+    base_salary = hours_worked * hourly_rate
+    total_salary = base_salary + bonus
+    return round(total_salary, 2)
+
+try:
+    hours = float(input(""Enter hours worked: ""))
+    rate = float(input(""Enter hourly rate: ""))
+    bonus_input = input(""Enter bonus (press Enter to skip): "")
+
+    bonus = float(bonus_input) if bonus_input.strip() else 0.0
+
+    final_salary = calculate_salary(hours, rate, bonus)
+    print(f""Total salary: Php {final_salary}"")
+
+except ValueError:
+    print(""Invalid input: Please enter numbers only."")","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter number of hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (press Enter if none): "")
+
+if bonus_input.strip() == """":
+    total_salary = calculate_salary(hours, rate)
+else:
+    bonus = float(bonus_input)
+    total_salary = calculate_salary(hours, rate, bonus)
+
+print(f""Total Salary: ₱{total_salary:.2f}"")",0
+"name = ""Karl""      
+age = 24           
+
+print(f""Hello, my name is {name}, and I am {age} years old."")","name = ""Fiona""
+age = 21
+
+print(""Hello, my name is"", name, ""and I am"", age, ""years old"")",1
+"name = input(""What is your name? "")
+birthYear = int(input(""What is your birth year? ""))
+
+year = 2025
+age = year - birthYear
+
+print(""Hello"", name, ""you are"", age, ""years old."")","from datetime import datetime
+
+name = input(""Please enter your name: "")
+
+birth_year = int(input(""Please enter your birth year: ""))
+
+current_year = datetime.now().year
+age = current_year - birth_year
+
+print(f""Hello, {name}! You are approximately {age} years old."")",0
+"number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","num = int(input(""Enter a number: ""))
+
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"count = 1
+
+while count <= 10:
+    print(count)
+    count += 1 ","num = 1
+
+while num <= 10:
+    print(num)
+    num = num + 1",1
+"num = int(input(""Enter a number to check if it's prime: ""))
+
+if num <= 1:
+    print(f""{num} is not a prime number."")
+else:
+    is_prime = True
+
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break  
+
+    if is_prime:
+        print(f""{num} is a prime number."")
+    else:
+        print(f""{num} is not a prime number."")","num = int(input(""Enter a number: ""))
+
+if num > 1:
+    is_prime = True
+    for i in range(2, num):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(num, ""is a prime number"")
+    else:
+        print(num, ""is not a prime number"")
+else:
+    print(num, ""is not a prime number"")",1
+"def count_vowels(text):
+    vowels = ""aeiouAEIOU""  
+    count = 0
+
+    for char in text:
+        if char in vowels:
+            count += 1
+
+    return count
+
+sentence = input(""Enter a sentence: "")
+vowel_count = count_vowels(sentence)
+print(f""The number of vowels in your sentence is: {vowel_count}"")","def vowels(text):
+    count = 0
+    for char in text:
+        if char.lower() in 'aeiou':
+            count = count + 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", vowels(sentence))",1
+"def longest_word(sentence):
+    words = sentence.split()  
+    longest = """"             
+
+    for word in words:
+        clean_word = word.strip("".,!?;:"")
+        if len(clean_word) > len(longest):
+            longest = clean_word
+
+    return longest
+
+sentence = input(""Enter a sentence: "")
+longest = longest_word(sentence)
+print(f""The longest word is: '{longest}'"")","def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""The longest word is:"", longest_word(sentence))
+",1
+"def reverse_string(text):
+    reversed_text = """"  
+
+    for char in text:
+        reversed_text = char + reversed_text 
+
+    return reversed_text
+
+input_text = input(""Enter a string to reverse: "")
+result = reverse_string(input_text)
+print(f""Reversed string: {result}"")","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter text to reverse: "")
+print(""Reversed text:"", reverse_string(text))",1
+"def is_palindrome(word):
+    cleaned = word.lower()  
+    reversed_word = """"
+
+    for char in cleaned:
+        reversed_word = char + reversed_word
+
+    return cleaned == reversed_word
+
+word_input = input(""Enter a word to check if it's a palindrome: "")
+
+if is_palindrome(word_input):
+    print(f""'{word_input}' is a palindrome."")
+else:
+    print(f""'{word_input}' is not a palindrome."")","def is_palindrome(word):
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    if word == reversed_word:
+        return True
+    else:
+        return False
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(word, ""is a palindrome"")
+else:
+    print(word, ""is not a palindrome"")",0
+"def find_duplicates(lst):
+    seen = set()         
+    duplicates = set()   
+
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+
+    return list(duplicates) 
+
+sample_list = [1, 2, 3, 4, 2, 5, 3, 6, 1, 7]
+dupes = find_duplicates(sample_list)
+print(f""Duplicate values: {dupes}"")","def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1:
+            if item not in duplicates:
+                duplicates.append(item)
+    return duplicates
+
+lst = [1, 2, 3, 2, 4, 5, 1]
+print(""Duplicates are:"", find_duplicates(lst))",0
+"def apply_discount(price, discount_percent):
+    discount_amount = (discount_percent / 100) * price
+    final_price = price - discount_amount
+    return round(final_price, 2) 
+
+original_price = float(input(""Enter the original price: ₱""))
+discount = float(input(""Enter the discount percentage: ""))
+
+final = apply_discount(original_price, discount)
+print(f""Final price after {discount}% discount is: ₱{final}"")","def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+price = float(input(""Enter product price: ""))
+discount = float(input(""Enter discount percent: ""))
+
+print(""Final price after discount:"", apply_discount(price, discount))",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return round(salary, 2)
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ₱""))
+bonus_input = input(""Enter bonus amount (press Enter if none): "")
+
+if bonus_input.strip() == """":
+    bonus = 0
+else:
+    bonus = float(bonus_input)
+
+total_salary = calculate_salary(hours, rate, bonus)
+print(f""Total salary including bonus: ₱{total_salary}"")","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (optional, can enter 0): ""))
+
+print(""Total salary:"", calculate_salary(hours, rate, bonus))",1
+"Name = ""Ivan""
+Age = 22
+
+print(f""Hello, my name is {Name}, and I am {Age} years old"")","Name = ""Paolo James P. Dacquel""
+Age = 22
+
+print(f""Hello, my name is {Name}, and I am {Age} years old."") ",1
+"Name = input(""Enter your name: "")
+
+BirthYear = int(input(""Enter your birth year: ""))
+
+CurrentYear = 2025
+
+Age = CurrentYear - BirthYear
+
+print(f""Hello, {Name}. You are {Age} years old."")","from datetime import datetime
+
+
+Name = input(""Enter your name: "")
+
+Birthyear = int(input(""Enter your birth year: ""))
+Birthmonth = int(input(""Enter your birth month (1-12): ""))
+Birthday = int(input(""Enter your birth day (1-31): ""))
+
+Today = datetime.now()
+
+Birthday_this_year = datetime(Today.year, Birthmonth, Birthday)
+
+Age = Today.year - Birthyear
+
+if Today < Birthday_this_year:
+    Age -= 1
+
+print(f""Hello, my name is {Name}, and I am {Age} years old."")",0
+"Number = int(input(""Enter a number: ""))
+
+if Number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","Number = int(input(""Enter a number: ""))
+
+if Number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"i = 1
+while i <= 10:
+    print(i)
+    i += 1","Counter = 1
+
+while Counter <= 10:
+    print (Counter)
+    Counter += 1",1
+"def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+Number = int(input(""Enter a number to check if it's prime: ""))
+
+if is_prime(Number):
+    print(f""{Number} is a prime number."")
+else:
+    print(f""{Number} is not a prime number."")","Number = int(input(""Enter a number: ""))
+
+if Number < 2:
+    print(""The number is not a prime number."")
+else:
+    is_prime = True
+
+    for i in range(2, int(Number ** 0.5) + 1):
+        if Number % i == 0:
+            is_prime = False
+            break
+
+    if is_prime:
+        print(""It is a prime number."")
+    else:
+        print(""It is not a prime number."")",0
+"def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+vowel_count = count_vowels(sentence)
+print(f""The sentence contains {vowel_count} vowels."")","def count_vowels(text):
+    Vowels = ""aeiouAEIOU""
+    Count = 0
+    for char in text:
+        if char in Vowels:
+            Count += 1
+    return Count
+
+Sentence = input(""Enter a sentence: "")
+
+Vowel_count = count_vowels(Sentence)
+print(f""The number of vowels in the sentence is: {Vowel_count}"")",1
+"def longest_word(sentence):
+    Words = sentence.split()
+    Longest = """"
+    for word in Words:
+        if len(word) > len(Longest):
+            Longest = word
+    return Longest
+
+Sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))
+","def longest_word(sentence):
+    Words = sentence.split()
+    Longest = max(Words, key=len)
+    return Longest
+
+Sentence = input(""Enter a sentence: "")
+
+Longest = longest_word(Sentence)
+print(f""The longest word in the sentence is: {Longest}"")",0
+"def reverse_string(text):
+    reversed_str = """"
+    for char in Text:
+        reversed_str = char + reversed_str
+    return reversed_str
+
+Text = input(""Enter a string to reverse: "")
+print(""Reversed string:"", reverse_string(Text))","def reverse_string(text):
+    Reversed_text = """"
+    for Char in text:
+        Reversed_text = Char + Reversed_text
+    return Reversed_text
+
+String = input(""Enter a string to reverse: "")
+
+# Call the function and show the result
+Result = reverse_string(String)
+print(f""The reversed string is: {Result}"")",1
+"def reverse_string(text):
+    reversed_str = """"
+    for char in text:
+        reversed_str = char + reversed_str
+    return reversed_str
+
+def is_palindrome(word):
+    word = word.lower()
+    reversed_word = reverse_string(word)
+    return word == reversed_word
+
+word = input(""Enter a word to check if it's a palindrome: "")
+if is_palindrome(word):
+    print(f""'{word}' is a palindrome."")
+else:
+    print(f""'{word}' is not a palindrome."")","def is_palindrome(word):
+    word = word.lower()
+    Reversed_word = """"
+    for Char in word:
+        Reversed_word = Char + Reversed_word
+    return word == Reversed_word
+
+Input = input(""Enter a word: "")
+
+if is_palindrome(Input):
+    print(f""'{Input}' is a palindrome!"")
+else:
+    print(f""'{Input}' is not a palindrome."")",0
+"def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+lst = [int(x) for x in input(""Enter numbers separated by spaces: "").split()]
+print(""Duplicates:"", find_duplicates(lst))","def find_duplicates(lst):
+    Duplicates = []
+    Seen = set()
+    for Item in lst:
+        if Item in Seen and Item not in Duplicates:
+            Duplicates.append(Item)
+        else:
+            Seen.add(Item)
+    return Duplicates
+
+List = [1, 2, 3, 1, 5, 2, 6, 7, 3]
+Dupes = find_duplicates(List)
+print(""Duplicate values:"", Dupes)",0
+"def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter discount percentage: ""))
+print(""Price after discount:"", apply_discount(price, discount))","def apply_discount(price, discount_percent):
+    Discount_amount = price * (discount_percent / 100)
+    Final_price = price - Discount_amount
+    return Final_price
+
+Original_price = float(input(""Enter the original price: ""))
+Discount = float(input(""Enter the discount percentage: ""))
+
+Final = apply_discount(Original_price, Discount)
+print(f""The final price after discount is: {Final:.2f}"")",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = hours_worked * hourly_rate + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus amount (or press enter for 0): "") or 0)
+print(""Total salary:"", calculate_salary(hours, rate, bonus))","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (press Enter to skip): "")
+
+if bonus_input:
+    bonus = float(bonus_input)
+    total = calculate_salary(hours, rate, bonus)
+else:
+    total = calculate_salary(hours, rate)
+
+print(f""Total salary is: {total:.2f}"")",1
+"name = ""Ashley""
+age = 21
+print(f""Hello, my name is {name}, and I am {age} years old."")","name = ""Florenz Jay Francisco""
+age = 22
+print(f""Hello, my name is {name}, and I am {age} years old."")",1
+"name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello, {name}! You are {age} years old."")","name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello {name}, you are {age} years old."")",1
+"number = int(input(""Enter a number: ""))
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","num = int(input(""Enter a number: ""))
+if num % 2 == 0:
+    print(""The number is Even"")
+else:
+    print(""The number is Odd"")",1
+"count = 1
+while count <= 10:
+    print(count)
+    count += 1","i = 1
+while i <= 10:
+    print(i)
+    i += 1",1
+"num = int(input(""Enter a number: ""))
+if num <= 1:
+    print(""Not prime"")
+else:
+    is_prime = True
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(""Prime"")
+    else:
+        print(""Not prime"")","num = int(input(""Enter a number: ""))
+if num > 1:
+    for i in range(2, num):
+        if num % i == 0:
+            print(""Not prime"")
+            break
+    else:
+        print(""Prime"")
+else:
+    print(""Not prime"")",0
+"def count_vowels(text):
+    vowels = 'aeiouAEIOU'
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+
+sentence = input(""Enter a sentence: "")
+print(""Vowel count:"", count_vowels(sentence))","def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for ch in text:
+        if ch in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Vowel count ="", count_vowels(sentence))",1
+"def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))","def longest_word(sentence):
+    words = sentence.split()
+    return max(words, key=len)
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))",0
+"def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter a string: "")
+print(""Reversed:"", reverse_string(text))","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+user_input = input(""Input a String: "")
+print(""Reversed String = "", reverse_string(user_input))",1
+"def is_palindrome(word):
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    return word == reversed_word
+
+word = input(""Enter a word: "")
+print(""Palindrome?"" , is_palindrome(word))","def is_palindrome(word):
+    return word == word[::-1]
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""Palindrome"")
+else:
+    print(""Not a palindrome"")",0
+"def find_duplicates(lst):
+    seen = set()
+    dupes = set()
+    for item in lst:
+        if item in seen:
+            dupes.add(item)
+        else:
+            seen.add(item)
+    return list(dupes)
+
+sample_list = [1, 2, 3, 4, 2, 5, 3, 10, 10, 32, 33, 14]
+print(""Duplicates:"", find_duplicates(sample_list))","def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1 and item not in duplicates:
+            duplicates.append(item)
+    return duplicates
+
+user_input = input(""Enter numbers(Separate it with spaces): "")
+num_list = [int(x) for x in user_input.split()]
+print(""Duplicates:"", find_duplicates(num_list))",0
+"def apply_discount(price, discount_percent):
+    return price - (price * discount_percent / 100)
+
+# Ask user for inputs
+price = float(input(""Enter original price: ""))
+discount = float(input(""Enter discount percent: ""))
+
+# Display the result
+final_price = apply_discount(price, discount)
+print(f""Discounted price: ₱{final_price:.2f}"")","def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    return price - discount
+
+price = float(input(""Enter price: ""))
+discount = float(input(""Enter discount in percentage: ""))
+print(""Final pric = "", apply_discount(price, discount))",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return hours_worked * hourly_rate + bonus
+
+# Ask the user for input
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (or leave blank for none): "")
+
+# Convert bonus to number or default to 0
+bonus = float(bonus_input) if bonus_input else 0
+
+# Calculate and print salary
+salary = calculate_salary(hours, rate, bonus)
+print(f""Total salary: ₱{salary:.2f}"")","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return (hours_worked * hourly_rate) + bonus
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (optional (0 if none): ""))
+print(""Total Salary = "", calculate_salary(hours, rate, bonus))",0
+"# a. Store name and age
+name = ""Gabriel""
+age = 23
+
+# b. Print a sentence
+print(f""Hello, my name is {name}, and I am {age} years old."")
+","name = ""Joyce M. Guillen""
+age = 20
+
+print (""Hello, my name is "", name + "", and I am "", age + "" years old"")",0
+"# a & b. Ask for name and birth year
+user_name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+
+# c. Calculate age
+current_year = 2025
+age = current_year - birth_year
+print(f""Hi {user_name}, you are {age} years old."")","name = input(""Please Enter Your Name: "")
+birthyear = int(input(""Please Input You Birth Year: ""))
+
+users_age = 2025 - birthyear
+
+print (""Your name is "", name + "" and you are "", users_age, "" years old."")",0
+"number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","num = int(input(""Please Enter a Number: ""))
+
+if num2 = num%2==0:
+    print(""Even""
+",1
+"i = 1
+while i <= 10:
+    print(i)
+    i += 1","num = 1
+
+while num < 100:
+    print (num)",0
+"num = int(input(""Enter a number to check if it is prime: ""))
+
+if num <= 1:
+    print(""Not Prime"")
+else:
+    is_prime = True
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(""Prime"")
+    else:
+        print(""Not Prime"")","num = int(input(""Enter a number: ""))
+
+if num == 1:
+    print(""1 is neither prime nor composite"")
+elif num > 1:
+    prime = True
+    for i in range(2, num):
+        if num % i == 0:
+            prime = False
+            break
+    if prime:
+        print(""The number you entered is a prime"")
+    else:
+        print(""The number is not a prime number"")
+else:
+    print(""The number is not a prime number"")",0
+"def count_vowels(text):
+    vowels = 'aeiouAEIOU'
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+# Example
+sentence = ""Hello, World!""
+print(f""Number of vowels: {count_vowels(sentence)}"")","def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    
+    for char in text:
+        if char in vowels:
+            count += 1
+
+    return count
+
+sentence = input(""Enter a sentence: "")
+vowel_count = count_vowels(sentence)
+print(f""The number of vowels in the sentence is: {vowel_count}"")",1
+"def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = ""A good plan violently executed now is better than a perfect plan executed next week.""
+print(f""The longest word is: {longest_word(sentence)}"")","def longest_word(sentence):
+    words = sentence.split()
+    longest = words[0]
+
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+phrase = input(""Enter a sentence: "")
+print(""The longest word is:"", longest_word(phrase))",1
+"def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+# Example
+print(reverse_string(""Python""))","def reverse_string(text):
+    reversed_text = """"
+    index = len(text) - 1
+    while index >= 0:
+        reversed_text += text[index]
+        index -= 1
+    return reversed_text
+
+words = input(""Enter a text: "")
+print(""Reversed text:"", reverse_string(words))",0
+"def is_palindrome(word):
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    return word == reversed_word
+
+# Example
+print(is_palindrome(""racecar""))
+print(is_palindrome(""hello""))   
+print(is_palindrome(""level"")) ","def is_palindrome(word):
+    word = word.lower()
+    reversed_word = """"
+    index = len(word) - 1
+    
+    while index >= 0:
+        reversed_word += word[index]
+        index -= 1
+    if word == reversed_word:
+        return True
+    else:
+        return False
+        
+user_input = input(""Enter a word: "")
+if is_palindrome(user_input):
+    print(""It's a palindrome!"")
+else:
+    print(""It's not a palindrome."")
+",0
+"def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+# Example
+print(find_duplicates([1, 2, 3, 4, 2, 5, 3, 6, 6]))","def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1 and item not in duplicates:
+            duplicates.append(item)
+    return duplicates
+
+user_list = []
+int(print(""Enter 10 values in numbers: ""))
+
+for i in range(10):
+    value = input(f""Value {i + 1}: "")
+    user_list.append(value)
+
+dupes = find_duplicates(user_list)
+
+if dupes:
+    print(""Duplicate values found:"", dupes)
+else:
+    print(""No duplicate values found."")",0
+"def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    final_price = price - discount
+    return final_price
+
+# Example
+print(apply_discount(1200, 10))","def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter the discount percentage: ""))
+
+final = apply_discount(original_price, discount)
+print(""The final price after discount is:"", final)
+",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+# Example
+print(calculate_salary(40, 150, 500))","def calculate_salary(hours_worked, hourly_rate, bonus=0) :
+    salary = hours_worked * hourly_rate
+    total_salary = salary + bonus
+    return total_salary
+    
+hours = float(input(""Enter the number of hours worked: ""))
+rate = float(input(""Enter the rate per hour: ""))
+work_bonus = float(input(""Enter a bonus (enter 0 if none): ""))
+
+if work_bonus == 0:
+    bonus = 0
+else:
+    bonus = float(work_bonus)
+
+overall_salary = calculate_salary (hours, rate, bonus)
+print (""Your salary is "", overall_salary)",0
+"print(""Hello, my name is Raven, and I am 21 years old"")","# 1. Printing and storing text
+
+name = ""Joaquin Alec Hao""
+age = 22
+
+print(""Hello my name is "" + name + "" and I am "" + str(age) + "" years old"")",0
+"name =  input(""Enter name: "")
+byear = input(""Enter Birth Year: "")
+year = int(byear)
+age = 2025-year
+print(f""Hello, {name}! You are {age} years old."")v","#2. User input and simple calculations
+import datetime
+
+name = str(input(""Enter name: ""))
+year = int(input(""Enter birth year: ""))
+
+current_year = datetime.datetime.now().year
+age = current_year - year
+
+print(""Hello my name is "" + name + "" and I am "" + str(age) + "" years old"")",0
+"number = input(""Enter a number: "")
+num = int(number)
+if num % 2 == 0:
+    print(f""{number} is even"")
+else:
+    print(f""{number} is odd"")","#3. Basic conditional statements (checking even or odd numbers)
+
+num = int(input(""Enter a number: ""))
+
+if num % 2 == 0:
+    print(f""{num} is an even number."")
+else:
+    print(f""{num} is an odd number."")",1
+"counter=1
+while(counter<11):
+    print(counter)
+    counter+=1","#4. Loops (counting to 10 using a while loop)
+
+num = 1
+
+while num <= 10:
+    print(num)
+    num += 1",1
+"number = input(""Enter a number: "")
+num = int(number) 
+
+if num <= 1:
+    print(f""{num} is not a prime number."")
+elif num == 2:
+    print(f""{num} is a prime number."")
+else:
+    is_prime = True  
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+    
+    if is_prime:
+        print(f""{num} is a prime number."")
+    else:
+        print(f""{num} is not a prime number."")","#5. Checking prime numbers (combining loops & conditionals)
+
+def is_prime(number):
+    if number <= 1:
+        return False
+    for i in range(2, int(number**0.5) + 1):
+        if number % i == 0:
+            return False
+    return True
+
+num = int(input(""Enter a number: ""))
+
+if is_prime(num):
+    print(f""{num} is a prime number."")
+else:
+    print(f""{num} is not a prime number."")",0
+"def count_vowels(sentence):
+    vowels = ""aeiouAEIOU""
+    vowel_count = 0
+    for char in sentence:
+        if char in vowels:
+            vowel_count += 1
+    return f""There are {vowel_count} vowels in that sentence.""
+user_sentence = input(""Please enter a sentence: "")
+print(count_vowels(user_sentence))","#6. Basic string operations (counting vowels in a sentence)
+
+def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+
+sentence = input(""Enter a sentence: "")
+vowel_count = count_vowels(sentence)
+print(f""The number of vowels in the sentence is: {vowel_count}"")",1
+"def find_longest_word(sentence):
+    words = sentence.split()
+    if not words:
+        return """"
+    longest_word = """"
+    max_length = 0
+    for word in words:
+        clean_word = ''.join(char for char in word if char.isalnum())
+        if len(clean_word) > max_length:
+            max_length = len(clean_word)
+            longest_word = clean_word
+    return longest_word
+
+user_sentence = input(""Please enter a sentence: "")
+longest = find_longest_word(user_sentence)
+
+if longest:
+    print(f""The longest word in the sentence is: '{longest}'"")
+else:
+    print(""No words found in the sentence."")","#7. Finding the longest word in a sentence
+
+def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+text = input(""Enter a sentence: "")
+longest = longest_word(text)
+print(f""The longest word is: {longest}"")",0
+"def reverse_string(text):
+    reversed_text = ''
+    for char in text:
+        reversed_text = char + reversed_text  # Prepend each character
+    return reversed_text
+
+str = input(""Enter a string:"")
+print(reverse_string(str))","#8. Reversing a string without built-in functions
+
+def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+input_text = input(""Enter a string: "")
+reversed_result = reverse_string(input_text)
+print(f""Reversed string: {reversed_result}"")",1
+"def is_palindrome(word):
+    reversed_word = ''
+    for char in word:
+        reversed_word = char + reversed_word
+    return word == reversed_word
+user_input = input(""Enter a word: "")
+if is_palindrome(user_input):
+    print(f""'{user_input}' is a palindrome."")
+else:
+    print(f""'{user_input}' is not a palindrome."")","#9. Checking if a word is a palindrome
+
+
+def is_palindrome(word):
+    word = word.lower()
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    return word == reversed_word
+
+text = input(""Enter a word: "")
+
+if is_palindrome(text):
+    print(f""'{text}' is a palindrome."")
+else:
+    print(f""'{text}' is not a palindrome."")",0
+"def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+
+    return list(duplicates)
+
+list = [1, 2, 3, 4, 2, 5, 1, 6, 3]
+print(find_duplicates(list))","#10. Finding duplicates in a list
+
+def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    
+    return list(duplicates)
+
+sample_list = [9, 1, 24, 3, 3, 57, 3, 23, 17]
+duplicates = find_duplicates(sample_list)
+print(f""Duplicate values: {duplicates}"")",1
+"def apply_discount(price, discount):
+    discount_amount = price * (discount / 100)
+    final_price = price - discount_amount
+    return final_price
+print(apply_discount(100, 10))
+print(apply_discount(250, 20))","#11. Calculating discounts in a store
+
+def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter the discount percentage: ""))
+
+final = apply_discount(original_price, discount)
+print(f""The final price after {discount}% discount is: {final:.2f}"")",0
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+print(calculate_salary(40, 150))
+print(calculate_salary(40, 150, 1000))","#12. Employee salary calculation
+
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (press Enter if none): "")
+
+if bonus_input:
+    bonus = float(bonus_input)
+else:
+    bonus = 0
+
+total_salary = calculate_salary(hours, rate, bonus)
+print(f""Total salary is: {total_salary:.2f}"")",0
+"name = ""Lima Rose Imperial""
+age = 22
+print(f""Hello, my name is {name}, and I am {age} years old."")","name = ""John Jelord Jontilano""
+age = 21
+print(f""Hello, my name is {name}, and I am {age} years old."")",1
+"name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello, {name}. You are {age} years old."")","name = input(""What is your name? "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello {name}, you are {age} years old."")",1
+"number = int(input(""Enter a number: ""))
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","number = int(input(""Enter a number: ""))
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"count = 1
+while count <= 10:
+    print(count)
+    count += 1","i = 1
+while i <= 10:
+    print(i)
+    i += 1",1
+"num = int(input(""Enter a number: ""))
+if num > 1:
+    for i in range(2, num):
+        if num % i == 0:
+            print(""Not Prime"")
+            break
+    else:
+        print(""Prime"")
+else:
+    print(""Not Prime"")","number = int(input(""Enter a number: ""))
+if number > 1:
+    for i in range(2, number):
+        if number % i == 0:
+            print(""Not Prime"")
+            break
+    else:
+        print(""Prime"")
+else:
+    print(""Not Prime"")",1
+"def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    return sum(1 for char in text if char in vowels)
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))","def count_vowels(text):
+    vowels = 'aeiouAEIOU'
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+print(count_vowels(""Hello, my name is Jelord""))",0
+"def longest_word(sentence):
+    words = sentence.split()
+    return max(words, key=len)
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))","def longest_word(sentence):
+    words = sentence.split()
+    longest = max(words, key=len)
+    return longest
+
+print(longest_word(""Hello, My name is John Jelord M. Jontilano""))",1
+"def reverse_string(text):
+    reversed_text = ''
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(text))","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+print(reverse_string(""hello""))",1
+"def is_palindrome(word):
+    return word == word[::-1]
+
+word = input(""Enter a word: "")
+
+if is_palindrome(word):
+    print(f'""{word}"" is a palindrome.')
+else:
+    print(f'""{word}"" is not a palindrome.')","def is_palindrome(word):
+    return word == word[::-1]
+
+print(is_palindrome(""racecar"")) 
+print(is_palindrome(""jelord"")) ",1
+"def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        seen.add(item)
+    return list(duplicates)
+
+print(find_duplicates([1, 2, 3, 4, 2, 3, 5]))","def find_duplicates(lst):
+    duplicates = []
+    seen = set()
+    for item in lst:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        seen.add(item)
+    return duplicates
+
+print(find_duplicates([1, 2, 3, 2, 4, 1, 5]))",1
+"def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    return price - discount
+
+price = float(input(""Enter price: ""))
+discount = float(input(""Enter discount %: ""))
+print(""Final price:"", apply_discount(price, discount))","def apply_discount(price, discount_percent):
+    return price * (1 - discount_percent / 100)
+
+print(apply_discount(1000, 20))",0
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return (hours_worked * hourly_rate) + bonus
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (or 0): ""))
+print(""Total Salary:"", calculate_salary(hours, rate, bonus))","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return (hours_worked * hourly_rate) + bonus
+
+print(calculate_salary(40, 100, 500)) ",0
+"#1
+name = ""Joseph""
+age = 21
+
+print(""Hello, my name is"", name, ""and I am"", age, ""years old"")","#1. Printing and storing text
+
+#Exercise: Write a program that:
+#a. Stores your name and age in variables
+#b. Prints a sentence like “Hello, my name is <name>, and I am <age> years old”
+
+
+name = ""Henry Jr. A. Marpa""
+age = 21
+
+print(f""Hello, my name is {name}, and I am {age} years old."")",1
+"#2
+name = input(""What is your name? "")
+birth_year = int(input(""What is your birth year? ""))
+age = 2025 - birth_year
+
+print(""Hello,"", name + "". You are"", age, ""years old."")","#2 User input and simple calculations
+
+#Exercise: Write a program that:
+#a. Asks the user for their name
+#b. Asks the user for their birth year
+#c. Calculates and displays their age
+
+name = input(""What is your name? "")
+birthyear = int(input(""What is your birth year? ""))
+
+currentyear = 2025
+age = currentyear - birthyear
+
+print(f""Hello, {name}! You are {age} years old."")",0
+"#3
+name = input(""What is your name? "")
+birth_year = int(input(""What is your birth year? ""))
+age = 2025 - birth_year
+
+print(""Hello,"", name + "". You are"", age, ""years old."")","#3. Basic conditional statements (checking even or odd numbers)
+
+#Exercise: Write a program that:
+#a. Asks the user for a number
+#b. Prints “Even” if the number is even, otherwise prints “Odd”
+
+number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",0
+"#4
+number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","#4. Loops (counting to 10 using a while loop)
+#Exercise: Write a program that prints numbers from 1 to 10 using a while loop.
+
+number = 1
+
+while number <= 10:
+    print(number)
+    number += 1",0
+"#5
+num = int(input(""Enter a number: ""))
+
+if num > 1:
+    for i in range(2, num):
+        if num % i == 0:
+            print(""Not prime number"")
+            break
+    else:
+        print(""Prime number"")
+else:
+    print(""Not prime number"")","#5. Checking prime numbers (combining loops & conditionals)
+#Exercise: Write a program that checks if a number is prime.
+
+number = int(input(""Enter a number: ""))
+
+if number <= 1:
+    print(""Not a prime number"")
+else:
+    is_prime = True
+    for i in range(2, int(number ** 0.5) + 1):
+        if number % i == 0:
+            is_prime = False
+            break
+
+    if is_prime:
+        print(""Prime number"")
+    else:
+        print(""Not a prime number"")",0
+"#6
+def count_vowels(text):
+    count = 0
+    for char in text:
+        if char.lower() in ""aeiou"":
+            count += 1
+    return count
+
+print(""Number of vowels:"", count_vowels())","#6. Basic string operations (counting vowels in a sentence)
+#Exercise: Write a function count_vowels(text) that counts and returns the number of vowels (a, e, i, o, u) in a given sentence.
+
+def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))",1
+"#7
+def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))","#7. Finding the longest word in a sentence
+#Exercise: Write a function longest_word(sentence) that returns the longest word in a given sentence.
+
+def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""The longest word is:"", longest_word(sentence))",1
+"#8
+def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))","#8. Reversing a string without built-in methods
+
+#Exercise: Write a function reverse_string(text) that:
+#a. Takes a string as input
+#b. Reverses the string manually, without using [::-1]
+#c. Returns the reversed string
+
+def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+input_text = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(input_text))",1
+"#8
+def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(text))","#9. Checking if a word is a palindrome
+#Exercise: Write a function is_palindrome(word) that checks if a word is a palindrome.
+
+def is_palindrome(word):
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    return word == reversed_word
+
+# Example usage
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""The word is a palindrome."")
+else:
+    print(""The word is not a palindrome."")",1
+"#10
+def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1 and item not in duplicates:
+            duplicates.append(item)
+    return duplicates
+
+lst = input(""Enter items separated by spaces: "").split()
+print(""Duplicates:"", find_duplicates(lst))","#10. Finding duplicates in a list
+#Exercise: Write a function find_duplicates(lst) that finds and returns a list of duplicate values.
+
+def find_duplicates(lst):
+    duplicates = []
+    seen = []
+    for item in lst:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        else:
+            seen.append(item)
+    return duplicates
+
+data = [1, 2, 3, 4, 2, 5, 3, 6, 1]
+print(""Duplicate values:"", find_duplicates(data))",0
+"#11
+def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1 and item not in duplicates:
+            duplicates.append(item)
+    return duplicates
+
+lst = input(""Enter items separated by spaces: "").split()
+print(""Duplicates:"", find_duplicates(lst))","#11. Calculating discounts in a store
+
+#Exercise: Write a function apply_discount(price, discount_percent) that:
+#a. Takes the original price of a product.
+#b. Takes a discount percentage (e.g., 10 for 10%).
+#c. Calculates and returns the final price after applying the discount.
+
+def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter the discount percentage: ""))
+print(""Final price after discount:"", apply_discount(original_price, discount))",0
+"#12
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (or 0 if none): ""))
+print(""Total salary:"", calculate_salary(hours, rate, bonus))","#12. Employee salary calculation
+#Exercise Write a function calculate_salary(hours_worked, hourly_rate, bonus=0) that calculates an employee’s salary, including optional bonuses.
+
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+extra_bonus = float(input(""Enter bonus (if any, else 0): ""))
+print(""Total salary:"", calculate_salary(hours, rate, extra_bonus))",1
+"name = ""Jerrisa Onaro""
+age = 22
+
+print(f""Hello, my name is {name}, and I am {age} years old."")","name = ""Kenneth""
+age = 20
+print(f""Hello, my name is {name}, and I am {age} years old"")",1
+"name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+
+from datetime import date
+current_year = date.today().year
+age = current_year - birth_year
+
+print(f""Hello, {name}! You are {age} years old."")","name = input(""What is your name? "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello {name}, you are {age} years old."")",0
+"number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""The number is Even"")
+else:
+    print(""The number is Odd"")","number = int(input(""Enter a number: ""))
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"number = 1
+
+while number <= 10:
+    print(number)
+    number += 1","i = 1
+while i <= 10:
+    print(i)
+    i += 1",1
+"num = int(input(""Enter a number: ""))
+
+if num > 1:
+    is_prime = True
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+    if is_prime:
+        print(f""{num} is a prime number."")
+    else:
+        print(f""{num} is not a prime number."")
+else:
+    print(f""{num} is not a prime number."")","number = int(input(""Enter a number: ""))
+if number < 2:
+    print(""Not prime"")
+else:
+    is_prime = True
+    for i in range(2, int(number**0.5) + 1):
+        if number % i == 0:
+            is_prime = False
+            break
+    print(""Prime"" if is_prime else ""Not prime"")",1
+"def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))","def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Vowel count:"", count_vowels(sentence))",1
+"def longest_word(sentence):
+    words = sentence.split()
+    longest = max(words, key=len)
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))","def longest_word(sentence):
+    words = sentence.split()
+    return max(words, key=len)
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))",1
+"def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+word = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(word))","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+word = input(""Enter a word: "")
+print(""Reversed:"", reverse_string(word))",1
+"def is_palindrome(word):
+    word = word.lower().replace("" "", """")  # Make case-insensitive and remove spaces
+    reversed_word = """"
+
+    for char in word:
+        reversed_word = char + reversed_word
+
+    return word == reversed_word
+
+text = input(""Enter a word: "")
+if is_palindrome(text):
+    print(f""'{text}' is a palindrome."")
+else:
+    print(f""'{text}' is not a palindrome."")","def is_palindrome(word):
+    return word == word[::-1]
+
+word = input(""Enter a word: "")
+print(""Palindrome"" if is_palindrome(word) else ""Not a palindrome"")
+",0
+"def find_duplicates(list):
+    duplicates = []
+    seen = set()
+
+    for item in list:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        else:
+            seen.add(item)
+    return duplicates
+
+sample_list = [3, 1, 2, 2, 3, 5, 4, 5]
+print(find_duplicates(sample_list))","def find_duplicates(lst):
+    duplicates = []
+    for item in lst:
+        if lst.count(item) > 1 and item not in duplicates:
+            duplicates.append(item)
+    return duplicates
+
+example_list = [1, 2, 3, 2, 4, 5, 1]
+print(""Duplicates:"", find_duplicates(example_list))",1
+"def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter the discount: ""))
+print(f""Final price after {discount}% discount: {apply_discount(original_price, discount):.2f}"")","def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    return price - discount
+
+price = float(input(""Enter product price: ""))
+discount = float(input(""Enter discount percent: ""))
+print(""Final price:"", apply_discount(price, discount))",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_amount = float(input(""Enter bonus amount (or 0 if none): ""))
+
+total_salary = calculate_salary(hours, rate, bonus_amount)
+print(f""Total salary: {total_salary:.2f}"")","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return (hours_worked * hourly_rate) + bonus
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (0 if none): ""))
+print(""Total salary:"", calculate_salary(hours, rate, bonus))",0
+"my_name = 'Axel Lindsay M. Pendergat'      # string variable
+my_age = 21                                # integer variable
+
+print(f'Hello, my name is {my_name}, and I am {my_age} years old')","my_name = ""Kin Harry""
+my_age = 21
+
+print(f""Hello, my name is {my_name}, and I am {my_age} years old."")",1
+"user_name = input(""What is your name? "")                        # name input
+user_birth_year = int(input(""What year were you born? ""))       # birth year input
+
+current_year = 2025                                              
+calculated_age = current_year - user_birth_year
+
+print(f""Hello {user_name}, your age is: {calculated_age}"")     # not accurate for those who haven't had their birthday this year yet
+                                                                # but enough for a simple demonstration","name = input(""What's your name? "")
+birth_year = int(input(""What year were you born? ""))
+
+current_year = 2025
+age = current_year - birth_year
+
+print(f""Hi {name}, you are {age} years old."")",0
+"number = int(input(""Enter a number: ""))
+result = number % 2                       # perform modulo division
+
+if result == 1:
+    print(f""{number} - ODD"")
+if result == 0:
+    print(f""{number} - EVEN"")","num = int(input(""Enter a number: ""))
+
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",0
+"number = 1
+while number < 11:     # set condition
+    print(number)      # print current number
+    number += 1","i = 1
+while i <= 10:
+    print(i)
+    i += 1",1
+"import math
+
+print(""PRIME NUMBER CHECKER"")
+number = int(input(""Enter a number: ""))
+
+is_prime = True # set boolean
+
+if (number < 2):                                # numbers less than 2 are considered not prime
+    is_prime = False
+else:
+    sqr_result = int(math.sqrt(number))         # check if any number between 2 and the square root of the number divides itself evenly
+    starting_number = 2
+
+    while starting_number <= sqr_result:
+        if number % starting_number == 0:
+            is_prime = False
+            break
+        starting_number += 1
+        
+if (is_prime):
+    print(f""{number} - PRIME"")
+else:
+    print(f""{number} - NOT PRIME"")","number = int(input(""Enter a number to check if it's prime: ""))
+is_prime = True
+
+if number <= 1:
+    is_prime = False
+else:
+    for i in range(2, number):
+        if number % i == 0:
+            is_prime = False
+            break
+
+if is_prime:
+    print(f""{number} is a prime number."")
+else:
+    print(f""{number} is not a prime number."")",0
+"def longest_word(sentence):
+    words = sentence.split()   # places each word in the sentence into a list
+    longest_word = max(words, key=len)
+    return longest_word
+
+sentence = input (""Write a sentence: "")
+print(""Longest word: "" + longest_word(sentence))","def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = ""This is a simple sentence.""
+print(""Number of vowels:"", count_vowels(sentence))",1
+"def longest_word(sentence):
+    words = sentence.split()   # places each word in the sentence into a list
+    longest_word = max(words, key=len)
+    return longest_word
+
+sentence = input (""Write a sentence: "")
+print(""Longest word: "" + longest_word(sentence))","def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+text = ""Python programming is fun and powerful""
+print(""Longest word:"", longest_word(text))",0
+"def reverse_string (text):
+    reversed_string = """"
+
+    for letter in text:
+        reversed_string = letter + reversed_string
+        
+    return reversed_string
+
+string_input = input(""Enter a string: "")
+print(f""Reversed string: "" + reverse_string(string_input))","def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+input_text = ""Jupyter""
+print(""Reversed:"", reverse_string(input_text))",1
+"def is_palindrome(word):
+    reversed_string = """"
+    cleaned_word = word.lower()               # convert word to lowercase so ""Level"" or other words will return True
+    for letter in cleaned_word:
+        reversed_string = letter + reversed_string
+
+    if cleaned_word == reversed_string:
+        return ""PALINDROME""
+    else:
+        return ""NOT A PALINDROME""
+
+print(""Palindrome Checker"")
+word = input(""Enter a word: "")
+print(f""{word} -  {is_palindrome(word)}"")","def is_palindrome(word):
+    reversed_word = """"
+    for char in word:
+        reversed_word = char + reversed_word
+    return word.lower() == reversed_word.lower()
+
+print(is_palindrome(""Racecar""))
+print(is_palindrome(""hello"")) ",0
+"lst = ['clock','chair','clock','lamp','blanket','blanket','door frame','lamp','pitcher'] # initialize list
+
+def find_duplicates(lst):
+    index = 0
+    duplicate_lst = []
+    
+    while index < len(lst):
+        j_index = index + 1
+        
+        while j_index < len(lst):                      # use nested while loops
+            if lst[index] == lst[j_index]:
+                if lst[index] not in duplicate_lst:
+                    duplicate_lst.append(lst[index])   # make sure duplicates only appear once on duplicate_lst
+            j_index += 1
+        
+        index += 1
+
+    return duplicate_lst
+
+print('DUPLICATE WORDS: ', find_duplicates(lst))","def find_duplicates(lst):
+    duplicates = []
+    seen = set()
+    for item in lst:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        else:
+            seen.add(item)
+    return duplicates
+
+my_list = [1, 5, 7, 5, 4, 9, 7, 9]
+print(""Duplicates:"", find_duplicates(my_list))",0
+"def apply_discount(price, discount_percent):
+    final_price = price - ((discount_percent / 100) * price)
+    return final_price
+
+price = float(input(""Product Price: ""))
+discount_percent = int(input(""Discount (%): ""))
+print(""Final Price After Discount"", apply_discount(price, discount_percent))","def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = 100
+discount = 10
+print(""Discounted Price:"", apply_discount(original_price, discount))",1
+"def calculate_salary(hours_worked, hourly_rate, bonus = 0):
+    final_pay = (hours_worked * hourly_rate) + bonus
+    return final_pay
+
+print(""Employee Salary Calculator"")
+hours_worked = float(input(""Enter hours worked: ""))
+hourly_rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (press Enter to skip): "")
+
+# Check if user entered something
+if bonus_input == """":             # No bonus given, use default of 0
+    print(""Calculated Final Pay: "", calculate_salary(hours_worked, hourly_rate))
+else:
+    bonus = float(bonus_input)     # Convert bonus to float if provided
+    print(""Calculated Final Pay: "", calculate_salary(hours_worked, hourly_rate, bonus))","def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+print(""Total Salary:"", calculate_salary(40, 150, 500))",0
+"name = ""Miguel""
+age = 23
+
+print(""Hello, my name is"", name + "", and I am"", age, ""years old"")","#1
+name = ""Francis""
+age = 21
+print(f""Hello, my name is {name}, and I am {age} years old."")",1
+"name = input(""What is your name? "")
+birth_year = int(input(""What is your birth year? ""))
+age = 2025 - birth_year
+
+print(""Hello"", name + "", you are"", age, ""years old."")","#2
+name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+current_year = 2025
+age = current_year - birth_year
+print(f""Hello {name}, you are {age} years old."")",0
+"number = int(input(""Enter a number: ""))
+
+if number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","#3
+num = int(input(""Enter a number: ""))
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"num = 1
+while num <= 10:
+    print(num)
+    num = num + 1","#4
+i = 1
+while i <= 10:
+    print(i)
+    i += 1",0
+"number = int(input(""Enter a number: ""))
+is_prime = True
+
+if number <= 1:
+    is_prime = False
+else:
+    i = 2
+    while i < number:
+        if number % i == 0:
+            is_prime = False
+            break
+        i = i + 1
+
+if is_prime:
+    print(""Prime"")
+else:
+    print(""Not Prime"")","#5
+num = int(input(""Enter a number: ""))
+is_prime = True
+if num <= 1:
+    is_prime = False
+else:
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+if is_prime:
+    print(f""{num} is a prime number."")
+else:
+    print(f""{num} is not a prime number."")",1
+"def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for letter in text:
+        if letter in vowels:
+            count = count + 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))","#6
+def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for char in text:
+        if char in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))",1
+"def longest_word(sentence):
+    words = sentence.split()
+    longest = """"
+    for word in words:
+        if len(word) > len(longest):
+            longest = word
+    return longest
+
+text = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(text))","#7
+def longest_word(sentence):
+    words = sentence.split()
+    longest = max(words, key=len)
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))",0
+"def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+word = input(""Enter a string: "")
+print(""Reversed string:"", reverse_string(word))","#8
+def reverse_string(text):a
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+word = input(""Enter a word: "")
+print(""Reversed:"", reverse_string(word))",1
+"def is_palindrome(word):
+    reversed_word = word[::-1]
+
+    if word == reversed_word:
+        return True
+    else:
+        return False
+
+print(is_palindrome(""madam""))
+print(is_palindrome(""hello""))","#9
+def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+def is_palindrome(word):
+    return word == reverse_string(word)
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""Palindrome"")
+else:
+    print(""Not a palindrome"")",0
+"def find_duplicates (list):
+    duplicates = []
+    seen = set()
+
+    for item in list:
+        if item in seen and item not in duplicates:
+            duplicates.append(item)
+        else:
+            seen.add(item)
+    return duplicates
+
+sample_list = [3, 100, 2, 2, 3, 3, 4, 99]
+print(find_duplicates (sample_list))","#10
+def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+numbers = [1, 2, 3, 2, 4, 5, 1, 6, 5]
+print(""Duplicates:"", find_duplicates(numbers))",1
+"def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+original_price = float(input(""Enter the original price: ""))
+discount = float(input(""Enter the discount (%): ""))
+
+final_price = apply_discount(original_price, discount)
+print(f""Final price after {discount:.1f}% discount: {final_price:.2f}"")","# 11
+def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    final_price = price - discount
+    return final_price
+
+price = float(input(""Enter original price: ""))
+discount_percent = float(input(""Enter discount percent: ""))
+print(""Final price:"", apply_discount(price, discount_percent))",1
+"def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+
+bonus_input = input(""Enter bonus amount (or press Enter if none): "")
+if bonus_input.lower() == '' or bonus_input.lower() == 'none':
+    bonus_amount = 0
+else:
+    bonus_amount = float(bonus_input)
+
+total_salary = calculate_salary(hours, rate, bonus_amount)
+print(f""Total salary: {total_salary:.2f}"")","#12
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (press 0 if none): ""))
+print(""Total Salary:"", calculate_salary(hours, rate, bonus))",0
+"#1. 
+
+Name = ""Lance Aaron Z. Tiangco""
+Age = 21
+
+print(f""Hello, my name is {Name}, and I am {Age} years old."")","# Exercise 1
+name = ""Rhynne Charz Villas""
+age = 21
+print(f""Hello, my name is {name}, and I am {age} years old"")",1
+"#2
+
+Name = input(""Enter your name: "")
+Birthyear = int(input(""Enter your birthyear: ""))
+
+current_year = 2025
+Age = current_year - Birthyear
+
+print(f""Hello, my name is {Name}, and I am {Age} years old."")","# Exercise 2
+name = input(""Enter your name: "")
+birth_year = int(input(""Enter your birth year: ""))
+age = 2025 - birth_year
+print(f""Hello {name}, you are {age} years old."")",1
+"#3
+
+Number = int(input(""Enter a number: ""))
+
+if Number % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")","# Exercise 3
+num = int(input(""Enter a number: ""))
+if num % 2 == 0:
+    print(""Even"")
+else:
+    print(""Odd"")",1
+"#4
+Counter = 1
+
+while Counter <= 10:
+    print (Counter)
+    Counter += 1","# Exercise 4
+i = 1
+while i <= 10:
+    print(i)
+    i += 1",1
+"#5
+num = int(input(""Enter a number: ""))
+if num > 1:
+    for i in range(2, num):
+        if num % i == 0:
+            print(""Not prime"")
+            break
+    else:
+        print(""It is a prime number"")
+else:
+    print(""Not a prime number"")","# Exercise 5
+num = int(input(""Enter a number: ""))
+is_prime = True
+
+if num <= 1:
+    is_prime = False
+else:
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            is_prime = False
+            break
+
+if is_prime:
+    print(""Prime"")
+else:
+    print(""Not prime"")",0
+"#6
+def count_vowels(text):
+    vowels = ""aeiouAEIOU""
+    count = 0
+    for ch in text:
+        if ch in vowels:
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels in the sentence ="", count_vowels(sentence))","# Exercise 6
+def count_vowels(text):
+    count = 0
+    for char in text.lower():
+        if char in ""aeiou"":
+            count += 1
+    return count
+
+sentence = input(""Enter a sentence: "")
+print(""Number of vowels:"", count_vowels(sentence))",1
+"#7
+
+def longest_word(sentence):
+    Words = sentence.split()
+    Longest = max(Words, key=len)
+    return Longest
+
+Sentence = input(""Enter a sentence: "")
+
+Longest = longest_word(Sentence)
+print(f""The longest word is: {Longest}"")","# Exercise 7
+def longest_word(sentence):
+    words = sentence.split()
+    longest = max(words, key=len)
+    return longest
+
+sentence = input(""Enter a sentence: "")
+print(""Longest word:"", longest_word(sentence))",1
+"#8
+
+def reverse_string(text):
+    Reversed_text = """"
+    for Char in text:
+        Reversed_text = Char + Reversed_text
+    return Reversed_text
+
+String = input(""Enter a string to reverse: "")
+
+
+Result = reverse_string(String)
+print(f""The reversed string is: {Result}"")","# Exercise 8
+def reverse_string(text):
+    reversed_text = """"
+    for char in text:
+        reversed_text = char + reversed_text
+    return reversed_text
+
+text = input(""Enter a string: "")
+print(""Reversed:"", reverse_string(text))",1
+"#9
+def is_palindrome(word):
+    return word == word[::-1]
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""Palindrome"")
+else:
+    print(""Not a palindrome"")","# Exercise 9
+def is_palindrome(word):
+    word = word.lower()
+    return word == word[::-1]
+
+word = input(""Enter a word: "")
+if is_palindrome(word):
+    print(""Palindrome"")
+else:
+    print(""Not a palindrome"")",1
+"#10
+def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    
+    return list(duplicates)
+
+my_list = [1, 2, 3, 2, 4, 5, 1, 6, 3]
+duplicates = find_duplicates(my_list)
+print(duplicates)","# Exercise 10
+def find_duplicates(lst):
+    seen = set()
+    duplicates = set()
+    for item in lst:
+        if item in seen:
+            duplicates.add(item)
+        else:
+            seen.add(item)
+    return list(duplicates)
+
+lst = [1, 2, 3, 2, 4, 5, 1]
+print(""Duplicates:"", find_duplicates(lst))",1
+"#11
+
+def apply_discount(price, discount_percent):
+    discount_amount = price * (discount_percent / 100)
+    final_price = price - discount_amount
+    return final_price
+
+orig_price = float(input(""Enter the original price: ""))
+Discount = float(input(""Enter the discount percentage: ""))
+
+Final = apply_discount(orig_price, Discount)
+print(f""The final price after discount is: {Final:.2f}"")","# Exercise 11
+def apply_discount(price, discount_percent):
+    discount = price * (discount_percent / 100)
+    return price - discount
+
+price = float(input(""Enter original price: ""))
+discount = float(input(""Enter discount percent: ""))
+print(""Final price:"", apply_discount(price, discount))",0
+"#12
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    salary = (hours_worked * hourly_rate) + bonus
+    return salary
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus_input = input(""Enter bonus (press Enter to skip): "")
+
+if bonus_input:
+    bonus = float(bonus_input)
+    total = calculate_salary(hours, rate, bonus)
+else:
+    total = calculate_salary(hours, rate)
+
+print(f""Total salary is: {total:.2f}"")","# Exercise 12
+def calculate_salary(hours_worked, hourly_rate, bonus=0):
+    return (hours_worked * hourly_rate) + bonus
+
+hours = float(input(""Enter hours worked: ""))
+rate = float(input(""Enter hourly rate: ""))
+bonus = float(input(""Enter bonus (optional, default 0): "") or 0)
+print(""Total salary:"", calculate_salary(hours, rate, bonus))",0
